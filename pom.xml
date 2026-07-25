@@ -169,6 +169,7 @@
 				<artifactId>spotbugs-maven-plugin</artifactId>
 				<version>${spotbugs-maven-plugin.version}</version>
 				<configuration>
+					<htmlOutput>true</htmlOutput>
 					<outputDirectory>${project.reporting.outputDirectory}/spotbugs</outputDirectory>
 				</configuration>
 				<executions>
