@@ -1,34 +1,48 @@
 package jkml;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInfo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class CommandProcessorTests {
 
-	@Test
-	void testNoArg() {
-		var cp = new CommandProcessor();
-		assertNotEquals(0, cp.run());
+	private static final Logger logger = LoggerFactory.getLogger(CommandProcessorTests.class);
+
+	private final CommandProcessor processor = new CommandProcessor();
+
+	@BeforeEach
+	void beforeEach(TestInfo testInfo) {
+		logger.info("# Start of test: {}", testInfo.getDisplayName());
 	}
 
 	@Test
-	void testString() {
-		var cp = new CommandProcessor();
-		assertEquals(0, cp.run("-p", "$", "-s", "{}", "--pretty"));
+	void testRun_noArg() {
+		assertEquals(CommandProcessor.SUCCESS, processor.run());
 	}
 
 	@Test
-	void testFile() {
-		var cp = new CommandProcessor();
-		assertEquals(0, cp.run("-p", "$", "-f", "src/test/resources/example.json"));
+	void testRun_string() {
+		assertEquals(CommandProcessor.SUCCESS, processor.run("-p", "$", "-s", "{}", "--pretty"));
 	}
 
 	@Test
-	void testException() {
+	void testRun_file() {
+		assertEquals(CommandProcessor.SUCCESS, processor.run("-p", "$", "-f", "src/test/resources/example.json"));
+	}
+
+	@Test
+	void testRun_invalidArg() {
+		assertEquals(CommandProcessor.FAILURE, processor.run("--noSuchArg"));
+	}
+
+	@Test
+	void testRun_exception() {
 		var cp = new CommandProcessor();
-		assertNotEquals(0, cp.run("-p", "$", "-f", "src/test/resources/noSuchFile.json"));
+		assertEquals(CommandProcessor.FAILURE, cp.run("-p", "$", "-f", "src/test/resources/noSuchFile.json"));
 	}
 
 }

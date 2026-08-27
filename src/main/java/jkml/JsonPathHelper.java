@@ -90,14 +90,14 @@ public class JsonPathHelper {
 		try {
 			path = JsonPath.compile(jsonPath);
 		} catch (JsonPathException e) {
-			return "Error: JSONPath compilation: " + getRootCauseMessage(e);
+			return "ERROR: JSONPath compilation: " + getRootCauseMessage(e);
 		}
 
 		DocumentContext context;
 		try {
 			context = parser.apply(JsonPath.using(CONFIGURATION));
 		} catch (JsonPathException e) {
-			return "Error: JSON parsing: " + getRootCauseMessage(e);
+			return "ERROR: JSON parsing: " + getRootCauseMessage(e);
 		}
 
 		Object object = null;

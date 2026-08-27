@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
 
 class JsonPathHelperTests {
 
-	private final Logger log = LoggerFactory.getLogger(JsonPathHelperTests.class);
+	private static final Logger log = LoggerFactory.getLogger(JsonPathHelperTests.class);
 
 	private final JsonPathHelper helper = new JsonPathHelper();
 

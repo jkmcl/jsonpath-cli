@@ -17,29 +17,27 @@ import org.slf4j.LoggerFactory;
 
 public class CommandProcessor {
 
-	private static final int SUCCESS = 0;
+	public static final int SUCCESS = 0;
 
-	private static final int FAILURE = 1;
+	public static final int FAILURE = 1;
 
 	private final Logger logger = LoggerFactory.getLogger(CommandProcessor.class);
 
-	public static void main(String... args) {
+	public static void main(String[] args) {
 		System.exit(new CommandProcessor().run(args));
 	}
 
 	public int run(String... args) {
 		try {
-			return parseAndProcess(args);
+			return runOrThrow(args);
 		} catch (Exception e) {
-			System.out.println("Error: " + JsonPathHelper.getRootCauseMessage(e));
-			if (logger.isDebugEnabled()) {
-				logger.debug(e.getMessage(), e);
-			}
+			logger.debug(e.getMessage(), e);
+			System.out.println("ERROR: " + JsonPathHelper.getRootCauseMessage(e));
 			return FAILURE;
 		}
 	}
 
-	private int parseAndProcess(String... args) {
+	private int runOrThrow(String... args) {
 		var jsonPathOption = Option.builder("p").hasArg().argName("query").desc("JSONPath query expression").required().get();
 		var jsonFileOption = Option.builder("f").hasArg().argName("file").desc("JSON file").get();
 		var jsonStringOption = Option.builder("s").hasArg().argName("string").desc("JSON string").get();
@@ -50,11 +48,15 @@ public class CommandProcessor {
 		options.addOptionGroup(new OptionGroup().addOption(jsonFileOption).addOption(jsonStringOption));
 		options.addOption(prettyPrintOption);
 
+		if (args.length == 0) {
+			printHelp(options);
+			return SUCCESS;
+		}
 		CommandLine cmd;
 		try {
 			cmd = new DefaultParser().parse(options, args);
 		} catch (ParseException e) {
-			printHelp(options);
+			System.err.println(e.getMessage());
 			return FAILURE;
 		}
 
