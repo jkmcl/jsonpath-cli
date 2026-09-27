@@ -31,7 +31,7 @@ public class CommandProcessor {
 		try {
 			return runOrThrow(args);
 		} catch (Exception e) {
-			logger.debug(e.getMessage(), e);
+			logger.error(e.getMessage(), e);
 			System.out.println("ERROR: " + JsonPathHelper.getRootCauseMessage(e));
 			return FAILURE;
 		}

@@ -11,6 +11,13 @@
 
 	<rule ref="category/java/bestpractices.xml" />
 
+	<rule ref="category/java/bestpractices.xml/GuardLogStatement">
+		<properties>
+			<property name="logLevels" value="trace,debug,log,finest,finer,fine" />
+			<property name="guardsMethods" value="isTraceEnabled,isDebugEnabled,isLoggable" />
+		</properties>
+	</rule>
+
 	<rule ref="category/java/bestpractices.xml/SystemPrintln">
 		<properties>
 			<property name="violationSuppressXPath" value="./ancestor-or-self::ClassDeclaration[@SimpleName='CommandProcessor']" />
