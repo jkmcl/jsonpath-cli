@@ -89,7 +89,7 @@ public class CommandProcessor {
 		var appendable = new TextHelpAppendable(System.out);
 		appendable.setLeftPad(0);
 		var formatter = HelpFormatter.builder()
-				.setComparator((o1, o2) -> 0)
+				.setComparator((_, _) -> 0)
 				.setHelpAppendable(appendable)
 				.setShowSince(false)
 				.get();
